@@ -1,0 +1,57 @@
+{
+    "agents": {
+        "generation": {
+            "max_papers_per_source": 20,
+            "synthesis_papers_limit": 5,
+            "model": "llama-3.3-70b-versatile",
+            "temperature": 0.6,
+            "parallel_fetch": true,
+            "timeout_seconds": 12,
+            "min_papers_before_synthesis": 5,
+            "skip_google_scholar_if_slow": true,
+            "display_all_papers": true
+        },
+        "reflection": {
+            "model": "llama-3.3-70b-versatile",
+            "temperature": 0.3,
+            "strict_mode": true
+        },
+        "ranking": {
+            "bm25_k": 1.5,
+            "bm25_b": 0.75,
+            "bm25_weight": 0.5,
+            "reflection_penalty_scale": 0.5,
+            "source_weight": 0.3,
+            "dynamic_weighting": true
+        },
+        "proximity": {
+            "embedding_model": "all-MiniLM-L6-v2",
+            "top_k_similar": 5,
+            "similarity_threshold": 0.7
+        },
+        "evaluation": {
+            "metrics_window": 10,
+            "auto_tune": true,
+            "report_frequency": 5
+        }
+    },
+    "storage": {
+        "database": "neurogen.db",
+        "logs_dir": "logs",
+        "embeddings_cache": "embeddings_cache"
+    },
+    "sources": {
+        "semantic_scholar": {
+            "enabled": true,
+            "max_results": 15
+        },
+        "arxiv": {
+            "enabled": true,
+            "max_results": 10
+        },
+        "google_scholar": {
+            "enabled": true,
+            "max_results": 10
+        }
+    }
+}
