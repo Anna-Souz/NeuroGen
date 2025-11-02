@@ -1,0 +1,76 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+dist/
+build/
+*.egg
+
+# Virtual environments
+venv/
+env/
+ENV/
+.venv
+
+# Database files (will be in volume, exclude from build context)
+data/
+*.db
+*.sqlite
+*.sqlite3
+
+# Logs (will be in volume)
+logs/
+*.log
+
+# Cache (will be in volume)
+embeddings_cache/
+.cache/
+
+# Environment files (use docker-compose env vars instead)
+.env
+.env.local
+.env.*.local
+
+# Git
+.git/
+.gitignore
+.gitattributes
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Documentation (keep only essential)
+*.md
+!README.md
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Test files
+test_*.py
+*_test.py
+tests/
+
+# Temporary files
+*.tmp
+*.bak
+*.swp
+*.swo
+
+# Output files (exclude runtime outputs)
+final_output.json
+bash.exe.stackdump
+
+# Docker files (keep for reference)
+# Dockerfile
+# docker-compose.yml
+# .dockerignore

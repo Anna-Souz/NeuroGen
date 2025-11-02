@@ -1,0 +1,43 @@
+version: '3.8'
+
+services:
+  neurogen-api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: neurogen-api
+    ports:
+      - "8000:8000"
+    environment:
+      # API Keys (set these in .env file or override here)
+      - SERPAPI_API_KEY=${SERPAPI_API_KEY:-}
+      - GROQ_API_KEY=${GROQ_API_KEY:-}
+      # Paths
+      - CONFIG_PATH=/app/config.json
+      - DB_PATH=/app/data/neurogen.db
+      # Python environment
+      - PYTHONUNBUFFERED=1
+      - PYTHONDONTWRITEBYTECODE=1
+    volumes:
+      # Persist database and data
+      - ./data:/app/data
+      # Persist logs
+      - ./logs:/app/logs
+      # Persist embeddings cache
+      - ./embeddings_cache:/app/embeddings_cache
+      # Mount config file (optional, allows editing without rebuild)
+      - ./config.json:/app/config.json:ro
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/api/v1/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    networks:
+      - neurogen-network
+
+networks:
+  neurogen-network:
+    driver: bridge
+

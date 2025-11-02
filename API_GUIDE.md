@@ -173,3 +173,4 @@ The API provides the same functionality as the CLI (`main.py`):
 | Interactive mode | ✅ | ❌ (use API calls) |
 | Health check | ❌ | ✅ |
 
+
